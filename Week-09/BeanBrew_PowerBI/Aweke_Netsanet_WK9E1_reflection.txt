@@ -1,0 +1,1 @@
+Task 3.3 Prediction: I predict the cells containing comp will become errors because comp is text not a number.
