@@ -1,0 +1,12 @@
+1) When I imported the dataset, Orderdate appeared as a whole number. I changed it to the Date data type so Power BI could correctly sort, filter, and group the data by date.
+
+2) The Northeast generated $23,093.50 while the West generated $15,520.15. I learned that having more orders does not necessarily mean generating higher revenue.
+
+3) A donut chart was appropriate because there were only three product categories. It clearly showed each category's percentage of total revenue. If there were many categories, I would use a bar chart.
+4) A shortened number is useful for quick comparisons and saving space. A full number is better when a manager needs precise financial information.
+5) The sales manager could ask which month generated the highest revenue. I will use a line chart to display monthly revenue trends.
+
+Region result: Northeast generated more revenue than West
+Accessories result:2.90% of total revenue
+I did not record my predictions before creating the visuals.
+Completion time:52 minutes.
