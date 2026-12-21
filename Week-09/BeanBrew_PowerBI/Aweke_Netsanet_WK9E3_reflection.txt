@@ -1,0 +1,73 @@
+Week 9 - Exercise 3: Power Query 
+Name: Netsanet Aweke
+Deliveries M Code:
+let
+    Source = Csv.Document(File.Contents("C:\Users\Netsanet\Documents\Practice-Exercises\week-09\BeanBrew_PowerQuery\Deliveries_Current.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"delivery_id", type text}, {"line_no", Int64.Type}, {"delivery_date", type date}, {"store_code", type text}, {"supplier_id", type text}, {"item_code",type text}, {"item_desc", type text}, {"units", Int64.Type}, {"unit_size_kg", type number}, {"cost_per_unit", type number}, {"received_by", type text}, {"driver_notes", type text}, {"sys_batch", type text}, {"invoice_ref", type text}}),
+    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"driver_notes", "sys_batch"}),
+    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"delivery_id", "DeliveryID"}, {"line_no", "LineNo"}, {"delivery_date", "DeliveryDate"}, {"store_code", "StoreCode"}, {"supplier_id", "SupplierID"}, {"item_code", "ItemCode"}, {"item_desc", "ItemDescription"}, {"units", "Units"}, {"unit_size_kg", "UnitSizeKg"}, {"cost_per_unit", "CostPerUnit"}, {"received_by", "ReceivedBy"}, {"invoice_ref", "InvoiceRef"}}),
+    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns",{{"ItemDescription", Text.Trim, type text}}),
+    #"Uppercased Text" = Table.TransformColumns(#"Trimmed Text",{{"ReceivedBy", Text.Upper, type text}}),
+    #"Added Custom" = Table.AddColumn(#"Uppercased Text", "LineCost", each [Units] * [CostPerUnit]),
+    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"LineCost", type number}}),
+    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "TotalKg", each [Units] * [UnitSizeKg]),
+    #"Added Conditional Column" = Table.AddColumn(#"Added Custom1", "SizeBand", each if [TotalKg] >= 20 then "Large" else if [TotalKg] >= 10 then "Medium" else "Small"),
+    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column",{{"TotalKg", type number}, {"SizeBand", type text}})
+in
+    #"Changed Type2"
+
+
+
+1) Power Query saves Dana time recording the transformation steps and applying them automatically during refresh. Editing the CSV in Excel first is unnecessary and could cause data errors, such as losing leading zeros.
+2) Changing the data did not restore the zeros because they were already removed. I learned that first occur.
+
+3) Each step in a power Query pipeline depends on the previous step. Moving renamed Columns before changed Type caused an error because the original column names no longer existed.
+4) I would choose remove other columns because it keeps only the columns I need. If new columns are added to the source, they will not unexpectedly appear in my report.
+5) Removing columns and grouping data can fold in SQL Server. This improves performance by reducing the amount of data transferred. Permanent auditing and logging should still be handled by another tool.
+
+
+Task 1.1 - Right Tool for the Job
+1) Power Query - Merging data
+2) Power Query - Cleaning data
+3) Power Query - Calculate data
+4) Another tool - Auditing and logging
+5) Another tool - Strict data type enforcement
+6) Another tool- Performance and Scalability
+7) Power Query - Shaping data
+
+Task 1.2 Power Query Products
+
+Microsoft Excel
+Power BI Desktop
+Power BI Service Dataflows
+Dataflows separate data transformation from data modeling and visualization
+
+Task 2.1 - Data Sources
+
+Data group: Get Data, Excel Workbook, One Lake Catalog, SQL Server, Enter Data, Dataverse, Recent Sources.
+
+Queries group: Transform Data Refresh.
+Databases: SQL Server
+Web:web
+ Files: Text/CSV
+Fabric and Azure: Azure SQL Database
+Online Services: Salesforce Objects
+Power Platform: Dataverse
+Predict, Then Run
+
+Task 3.2 Changing the data type to Text in a new step does not restore leading zeros. Fixing the original step restores them.
+
+Task 3.5 Moving the Renamed Columns step before Change Type causes an error because the original column names no longer exist.
+Task 4.2: After refreshing the report shows 143 rows, three stores, $8,752.60 in total cost, and 1,619.50 kg. The transformation steps do not need to be repeated.
+
+Task 4.3 - Group by: Folding 
+Remove columns: Folds
+Filter rows: Folds
+Merge queries: Folds
+Add index Column: Probably not
+
+CSV files do not support query folding.
+SQL Server can perform supported transformations in the database, improving performance. The transformation steps remain the same.
+
+
