@@ -1,0 +1,4 @@
+In this exercise, I learned how to use DAX functions to calculate year-to-date revenue, fiscal year-to-date revenue, previous-year revenue, and year-over-year growth.
+ I also learned how to analyze shipping performance using different date fields. 
+My analysis showed that revenue increased by 11% from 2025 to 2026, and the average shipping time was 3.21 days.
+ This exercise helped me improve my DAX skills and understand how to compare business performance over time.
