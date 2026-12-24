@@ -1,0 +1,9 @@
+Advanced DAX Reflection 
+
+I learned that regular filter allow users to change what they see, while Row Level Security (RLS) restricts data access based on permissions.
+I learned how SUMX calculate revenue row by row. SUM can give the same result using a calculate revenue column, but that column requires additional memory.
+Calculate table help me organize specific data, such as furniture sales, for easier, analysis
+Dynamic RLS allows managers to access their assigned region using their email addresses the security table must be updated regularly.
+I understood why revenue showed 100% under RLS. Manager could only see their own region, so a separate company summary would help them compare overall performance. 
+
+ 
