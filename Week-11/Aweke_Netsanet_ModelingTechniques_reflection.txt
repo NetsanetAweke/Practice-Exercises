@@ -1,0 +1,16 @@
+Modeling Techniques - Reflection
+
+Transpose switches rows and columns. Unpivot converts columns into rows, while pivot converts row values into column.
+
+2. Keeping the Total rows would result in $38,400 because the revenue would be counted twice.
+
+3. Adding another region would not require changes to the existing transformation steps if the spreadsheet structure remains the same.
+
+4. Customer functions save time and ensure consistent data cleaning. However, changes to the file structure can cause errors.
+
+5. Using Region from the Region lookup table allows both Sales and Targets to be filtered correctly.
+
+Key Takeaway
+
+I learned how to clean and combine multiple files, create parameters and customer functions, build relationships, and compare actual revenue against sales targets using DAX!
+
